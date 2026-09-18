@@ -1,5 +1,11 @@
 import { Footer, Header } from "@/components/nikahly-ui";
 
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return [{ "invitation-id": "demo" }];
+}
+
 export default function PreviewInvitationPage() {
   return (
     <div className="min-h-screen bg-[var(--background)]">

@@ -5,12 +5,16 @@ import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import type { z } from "zod";
-import { CalendarDays, Clock3, MapPin, MessageCircle, Music2, Send, Sparkles, UserRound } from "lucide-react";
+import { CalendarDays, Clock3, ExternalLink, MapPin, MessageCircle, Send, Sparkles, UserRound } from "lucide-react";
+import { DemoUnavailableNotice, demoUnavailableMessage } from "@/components/demo-unavailable";
 import { templates } from "@/lib/site-data";
 import { rsvpSchema } from "@/lib/validations";
 
 const template = templates[0];
 type RsvpFormValues = z.infer<typeof rsvpSchema>;
+
+const invitationUrl = "https://adibsyahmi022-design.github.io/nikahly-wedding-platform/invite/adibsyahmi-hajar/";
+const encodedInvitationUrl = encodeURIComponent(invitationUrl);
 
 const galleryItems = [
   {
@@ -67,20 +71,9 @@ export function GuestInvitationExperience() {
     },
   });
 
-  const onSubmit = async (values: RsvpFormValues) => {
-    try {
-      const response = await fetch("/api/rsvp", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
-      });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.message || "Failed");
-      setStatusMessage(result.message || "RSVP anda telah berjaya dihantar.");
-      setSubmitted(true);
-    } catch (error) {
-      setStatusMessage(error instanceof Error ? error.message : "Sila cuba lagi.");
-    }
+  const onSubmit = () => {
+    setStatusMessage(demoUnavailableMessage);
+    setSubmitted(true);
   };
 
   return (
@@ -245,7 +238,6 @@ export function GuestInvitationExperience() {
             </div>
             {submitted ? (
               <div className="rounded-[18px] bg-[var(--surface)] p-4 text-sm leading-7 text-[var(--text)]">
-                <p className="font-medium">Terima kasih ♡</p>
                 <p>{statusMessage}</p>
               </div>
             ) : (
@@ -286,6 +278,25 @@ export function GuestInvitationExperience() {
           <section className="rounded-[28px] border border-[var(--border)] bg-white/80 p-5">
             <div className="mb-4 flex items-center gap-2 text-[var(--accent)]"><UserRound className="h-4 w-4" /><span className="text-xs uppercase tracking-[0.18em]">Wishes</span></div>
             <div className="rounded-[18px] bg-[var(--surface)] p-4 text-sm leading-7 text-[var(--text-muted)]">&ldquo;Semoga bahagia selamanya.&rdquo;</div>
+            <DemoUnavailableNotice className="mt-4" />
+          </section>
+
+          <section className="rounded-[28px] border border-[var(--border)] bg-white/80 p-5">
+            <div className="mb-4 flex items-center gap-2 text-[var(--accent)]"><ExternalLink className="h-4 w-4" /><span className="text-xs uppercase tracking-[0.18em]">Share &amp; directions</span></div>
+            <div className="grid grid-cols-2 gap-3 text-center text-sm sm:grid-cols-3">
+              <a className="rounded-full border border-[var(--border)] px-3 py-2" href={`https://wa.me/?text=${encodeURIComponent(`Jemputan perkahwinan Aiman & Farah ${invitationUrl}`)}`} target="_blank" rel="noreferrer">WhatsApp</a>
+              <a className="rounded-full border border-[var(--border)] px-3 py-2" href="https://maps.google.com/?q=Dewan+Mutiara+Shah+Alam" target="_blank" rel="noreferrer">Google Maps</a>
+              <a className="rounded-full border border-[var(--border)] px-3 py-2" href="https://waze.com/ul?q=Dewan+Mutiara+Shah+Alam" target="_blank" rel="noreferrer">Waze</a>
+              <a className="rounded-full border border-[var(--border)] px-3 py-2" href={`https://t.me/share/url?url=${encodedInvitationUrl}`} target="_blank" rel="noreferrer">Telegram</a>
+              <a className="rounded-full border border-[var(--border)] px-3 py-2" href={`https://www.facebook.com/sharer/sharer.php?u=${encodedInvitationUrl}`} target="_blank" rel="noreferrer">Facebook</a>
+              <a className="rounded-full border border-[var(--border)] px-3 py-2" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Majlis%20Perkahwinan%20Aiman%20%26%20Farah&dates=20270508T043000Z/20270508T080000Z&location=Dewan%20Mutiara%2C%20Shah%20Alam" target="_blank" rel="noreferrer">Calendar</a>
+            </div>
+          </section>
+
+          <section className="rounded-[28px] border border-[var(--border)] bg-white/80 p-5">
+            <h3 className="font-display text-3xl text-[var(--text)]">Gifts &amp; payment</h3>
+            <DemoUnavailableNotice className="mt-4" />
+            <a className="mt-4 inline-flex text-sm font-medium text-[var(--accent)]" href="https://www.billplz.com/" target="_blank" rel="noreferrer">Payment gateway information →</a>
           </section>
 
           <section className="rounded-[28px] border border-[var(--border)] bg-white/80 p-5">

@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { Footer, Header, PricingCard } from "@/components/nikahly-ui";
 import { pricingPlans } from "@/lib/site-data";
 

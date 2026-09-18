@@ -1,7 +1,13 @@
 import Link from "next/link";
-import { ArrowRight, Check, MapPin, Music4, Share2 } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { Footer, Header, PhonePreview } from "@/components/nikahly-ui";
 import { templates } from "@/lib/site-data";
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return templates.map((template) => ({ "template-slug": template.slug }));
+}
 
 export default function TemplateDetailPage({ params }: { params: Promise<{ "template-slug": string }> }) {
   return <TemplateDetailPageContent params={params} />;
@@ -33,7 +39,7 @@ async function TemplateDetailPageContent({ params }: { params: Promise<{ "templa
             <p className="text-base leading-8 text-[var(--text-muted)]">{template.description}</p>
 
             <div className="flex flex-col gap-3 sm:flex-row">
-              <Link href="/invite/aiman-farah" className="inline-flex items-center justify-center gap-2 rounded-full border border-[var(--border)] bg-white px-5 py-3 text-sm font-medium text-[var(--text)]">
+              <Link href="/invite/adibsyahmi-hajar" className="inline-flex items-center justify-center gap-2 rounded-full border border-[var(--border)] bg-white px-5 py-3 text-sm font-medium text-[var(--text)]">
                 LIVE DEMO
               </Link>
               <Link href={`/create/${template.slug}`} className="inline-flex items-center justify-center gap-2 rounded-full bg-[var(--text)] px-5 py-3 text-sm font-medium text-white">

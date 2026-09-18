@@ -1,9 +1,10 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { useForm } from "react-hook-form";
+import { useState } from "react";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { CalendarDays, Check, Sparkles } from "lucide-react";
+import { DemoUnavailableNotice, demoUnavailableMessage } from "@/components/demo-unavailable";
 import { invitationBuilderSchema } from "@/lib/validations";
 
 const initialForm = {
@@ -20,9 +21,8 @@ const initialForm = {
 
 export function BuilderWizard() {
   const [step, setStep] = useState(1);
-  const [publishing, setPublishing] = useState(false);
   const [publishResult, setPublishResult] = useState<string | null>(null);
-  const [galleryImages, setGalleryImages] = useState<string[]>([
+  const [galleryImages] = useState<string[]>([
     "https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=900&q=80",
     "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80",
     "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=900&q=80",
@@ -33,35 +33,16 @@ export function BuilderWizard() {
     defaultValues: initialForm,
   });
 
-  const previewText = useMemo(
-    () => `${form.watch("groomName")} & ${form.watch("brideName")}`,
-    [form],
-  );
+  const groomName = useWatch({ control: form.control, name: "groomName" });
+  const brideName = useWatch({ control: form.control, name: "brideName" });
+  const weddingDate = useWatch({ control: form.control, name: "weddingDate" });
+  const invitationTitle = useWatch({ control: form.control, name: "invitationTitle" });
+  const venueName = useWatch({ control: form.control, name: "venueName" });
+  const music = useWatch({ control: form.control, name: "music" });
+  const previewText = `${groomName} & ${brideName}`;
 
-  const onSubmit = async () => {
-    setPublishing(true);
-    const payload = {
-      groomName: form.getValues("groomName"),
-      brideName: form.getValues("brideName"),
-      slug: "aiman-farah",
-      title: form.getValues("invitationTitle"),
-      venueName: form.getValues("venueName"),
-    };
-
-    try {
-      const response = await fetch("/api/publish", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.message || "Failed");
-      setPublishResult(result.url || "Invitation published");
-    } catch (error) {
-      setPublishResult(error instanceof Error ? error.message : "Something went wrong");
-    } finally {
-      setPublishing(false);
-    }
+  const onSubmit = () => {
+    setPublishResult(demoUnavailableMessage);
   };
 
   return (
@@ -147,22 +128,19 @@ export function BuilderWizard() {
                 type="file"
                 accept="image/*"
                 multiple
+                disabled
                 className="block w-full text-sm text-[var(--text-muted)] file:mr-4 file:rounded-full file:border-0 file:bg-[var(--text)] file:px-4 file:py-2 file:text-sm file:font-medium file:text-white"
-                onChange={(event) => {
-                  const files = Array.from(event.target.files ?? []);
-                  const nextImages = files.slice(0, 8).map((file) => URL.createObjectURL(file));
-                  setGalleryImages((current) => [...current.slice(0, 8 - nextImages.length), ...nextImages].slice(0, 8));
-                }}
               />
             </label>
+            <DemoUnavailableNotice className="mt-4" />
           </div>
 
           <div className="flex flex-wrap gap-3">
             <button type="button" onClick={() => setStep(Math.max(1, step - 1))} className="rounded-full border border-[var(--border)] px-5 py-2.5 text-sm font-medium text-[var(--text)]">Back</button>
             <button type="button" onClick={() => setStep(Math.min(4, step + 1))} className="rounded-full bg-[var(--text)] px-5 py-2.5 text-sm font-medium text-white">Continue</button>
             <button type="button" className="rounded-full bg-[var(--surface)] px-5 py-2.5 text-sm font-medium text-[var(--text)]">Save draft</button>
-            <button type="submit" className="rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-medium text-white" disabled={publishing}>
-              {publishing ? "Publishing..." : "PUBLISH INVITATION"}
+            <button type="submit" className="rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-medium text-white">
+              PUBLISH INVITATION
             </button>
           </div>
 
@@ -173,24 +151,24 @@ export function BuilderWizard() {
       <aside className="rounded-[28px] border border-[var(--border)] bg-[#f5efe9] p-5 sm:p-6">
         <div className="mb-4 flex items-center justify-between text-xs uppercase tracking-[0.18em] text-[var(--text-muted)]">
           <span>Live preview</span>
-          <span className="inline-flex items-center gap-2 rounded-full bg-white/80 px-2 py-1"><CalendarDays className="h-3.5 w-3.5" /> {form.watch("weddingDate")}</span>
+          <span className="inline-flex items-center gap-2 rounded-full bg-white/80 px-2 py-1"><CalendarDays className="h-3.5 w-3.5" /> {weddingDate}</span>
         </div>
 
         <div className="rounded-[24px] bg-white/80 p-5 shadow-sm">
           <div className="text-center">
-            <div className="text-[10px] uppercase tracking-[0.18em] text-[var(--accent)]">{form.watch("invitationTitle")}</div>
+            <div className="text-[10px] uppercase tracking-[0.18em] text-[var(--accent)]">{invitationTitle}</div>
             <div className="mt-3 font-display text-4xl leading-none text-[var(--text)]">{previewText}</div>
-            <div className="mt-4 text-[11px] uppercase tracking-[0.24em] text-[var(--text-muted)]">{form.watch("weddingDate")}</div>
+            <div className="mt-4 text-[11px] uppercase tracking-[0.24em] text-[var(--text-muted)]">{weddingDate}</div>
           </div>
 
           <div className="mt-6 space-y-3 rounded-[18px] bg-[var(--surface)] p-4 text-sm text-[var(--text)]">
             <div className="flex items-center justify-between">
               <span className="text-[var(--text-muted)]">Venue</span>
-              <span>{form.watch("venueName")}</span>
+              <span>{venueName}</span>
             </div>
             <div className="flex items-center justify-between">
               <span className="text-[var(--text-muted)]">Music</span>
-              <span>{form.watch("music")}</span>
+              <span>{music}</span>
             </div>
           </div>
 

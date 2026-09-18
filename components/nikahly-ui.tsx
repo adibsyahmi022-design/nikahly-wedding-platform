@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ChevronDown, MapPin, Music4, Sparkles } from "lucide-react";
-import { brandConfig, templates, type TemplateItem } from "@/lib/site-data";
+import { brandConfig, type TemplateItem } from "@/lib/site-data";
 
 export function Header() {
   return (
@@ -13,10 +13,10 @@ export function Header() {
 
         <nav className="hidden items-center gap-8 text-sm text-[var(--text-muted)] lg:flex">
           <Link href="/digital" className="transition hover:text-[var(--text)]">Digital Invitations</Link>
-          <Link href="/digital" className="transition hover:text-[var(--text)]">Printed Cards</Link>
-          <Link href="/digital" className="transition hover:text-[var(--text)]">Motion Invitations</Link>
+          <Link href="/printed-cards" className="transition hover:text-[var(--text)]">Printed Cards</Link>
+          <Link href="/motion-invitations" className="transition hover:text-[var(--text)]">Motion Invitations</Link>
           <Link href="/pricing" className="transition hover:text-[var(--text)]">Pricing</Link>
-          <Link href="/digital" className="transition hover:text-[var(--text)]">FAQ</Link>
+          <Link href="/faq" className="transition hover:text-[var(--text)]">FAQ</Link>
         </nav>
 
         <div className="flex items-center gap-2 sm:gap-3">
@@ -46,8 +46,10 @@ export function Footer() {
           <h3 className="mb-4 text-sm font-semibold uppercase tracking-[0.14em] text-[var(--text)]">Explore</h3>
           <ul className="space-y-3 text-sm text-[var(--text-muted)]">
             <li><Link href="/digital">Digital invitations</Link></li>
+            <li><Link href="/printed-cards">Printed cards</Link></li>
+            <li><Link href="/motion-invitations">Motion invitations</Link></li>
             <li><Link href="/pricing">Pricing</Link></li>
-            <li><Link href="/dashboard">Dashboard</Link></li>
+            <li><Link href="/faq">FAQ</Link></li>
           </ul>
         </div>
         <div>

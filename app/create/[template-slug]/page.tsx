@@ -1,5 +1,12 @@
 import { BuilderWizard } from "@/components/builder-wizard";
 import { Footer, Header } from "@/components/nikahly-ui";
+import { templates } from "@/lib/site-data";
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return templates.map((template) => ({ "template-slug": template.slug }));
+}
 
 export default function CreateInvitationPage({ params }: { params: Promise<{ "template-slug": string }> }) {
   return <CreateInvitationPageContent params={params} />;
